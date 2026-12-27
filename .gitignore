@@ -1,0 +1,5 @@
+.terraform/,
+ terraform.tfstate*,
+ *.pem,
+ *.tfvars,
+ routenetlk.mwb.bak
