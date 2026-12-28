@@ -1,5 +1,13 @@
-.terraform/,
- terraform.tfstate*,
- *.pem,
- *.tfvars,
- routenetlk.mwb.bak
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+
+# Sensitive local configuration
+*.pem
+*.key
