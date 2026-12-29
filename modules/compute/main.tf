@@ -72,6 +72,7 @@ resource "aws_ecs_task_definition" "app" {
       { name = "SPRING_PROFILES_ACTIVE", value = "prod" },
       { name = "SPRING_JPA_HIBERNATE_DDL_AUTO", value = "update" },
       { name = "DB_HOST", value = var.db_host },
+      { name = "CORS_ALLOWED_ORIGINS", value = var.cors_origin },
       { name = "DB_URL", value = "jdbc:mysql://${var.db_host}:3306/routenet?sslMode=REQUIRED" }
     ]
     secrets = concat(
@@ -127,3 +128,4 @@ resource "aws_ecs_service" "app" {
 
 output "alb_arn" { value = aws_lb.this.arn }
 output "alb_dns_name" { value = aws_lb.this.dns_name }
+
