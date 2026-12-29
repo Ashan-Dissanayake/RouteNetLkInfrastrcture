@@ -10,8 +10,8 @@ resource "aws_db_subnet_group" "this" {
 
 resource "aws_db_instance" "this" {
   identifier     = "${var.name}-db"
-  engine         = "postgres"
-  engine_version = "17"
+  engine         = "mysql"
+  engine_version = "8.4"
   instance_class = "db.t4g.micro"
 
   allocated_storage = 20
@@ -30,10 +30,10 @@ resource "aws_db_instance" "this" {
 
   backup_retention_period         = 1
   copy_tags_to_snapshot           = true
-  deletion_protection             = false
-  skip_final_snapshot             = true
+  deletion_protection             = true
+  skip_final_snapshot             = false
   final_snapshot_identifier       = "${var.name}-db-final"
-  enabled_cloudwatch_logs_exports = ["postgresql"]
+  enabled_cloudwatch_logs_exports = ["error"]
 }
 
 resource "aws_iam_role_policy" "db_secret" {
