@@ -1,0 +1,12 @@
+variable "name" { type = string }
+variable "region" { type = string }
+variable "vpc_id" { type = string }
+variable "subnet_ids" { type = list(string) }
+variable "alb_sg_id" { type = string }
+variable "ecs_sg_id" { type = string }
+variable "execution_role_arn" { type = string }
+variable "task_role_arn" { type = string }
+variable "image" { type = string }
+variable "db_host" { type = string }
+variable "db_secret_arn" { type = string }
+variable "app_secret_arn" { type = string }
