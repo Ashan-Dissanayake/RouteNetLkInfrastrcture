@@ -83,7 +83,7 @@ locals {
     app = {
       subnets = var.app_subnet_ids
       in      = [[80, 80, local.vpc], [443, 443, local.vpc], [8080, 8080, local.vpc], [1024, 65535, local.any]]
-      out     = [[587, 587, local.any], [443, 443, local.any], [3306, 3306, local.vpc], [8080, 8080, local.vpc], [1024, 65535, local.vpc]]
+      out     = [[587, 587, local.any], [443, 443, local.any], [3306, 3306, local.vpc], [8080, 8080, local.vpc], [1024, 65535, local.vpc], [80, 80, local.vpc]]
     }
     db = {
       subnets = var.db_subnet_ids
@@ -149,3 +149,4 @@ resource "aws_vpc_security_group_egress_rule" "ecs_smtp" {
   from_port         = 587
   to_port           = 587
 }
+
