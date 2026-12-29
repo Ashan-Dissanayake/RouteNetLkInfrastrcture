@@ -187,10 +187,6 @@ resource "aws_cloudtrail" "this" {
   depends_on                 = [aws_s3_bucket_policy.trail]
 }
 
-resource "aws_guardduty_detector" "this" {
-  enable = true
-}
-
 locals {
   events = {
     guardduty = jsonencode({
@@ -220,3 +216,4 @@ resource "aws_cloudwatch_event_target" "this" {
   rule     = aws_cloudwatch_event_rule.this[each.key].name
   arn      = aws_sns_topic.alerts.arn
 }
+
