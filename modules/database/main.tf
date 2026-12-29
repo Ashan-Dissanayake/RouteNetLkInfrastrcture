@@ -23,12 +23,12 @@ resource "aws_db_instance" "this" {
   username                    = "routenet_admin"
   manage_master_user_password = true
 
-  multi_az               = true
+  multi_az               = false
   db_subnet_group_name   = aws_db_subnet_group.this.name
   vpc_security_group_ids = [var.sg_id]
   publicly_accessible    = false
 
-  backup_retention_period         = 7
+  backup_retention_period         = 1
   copy_tags_to_snapshot           = true
   deletion_protection             = true
   skip_final_snapshot             = false
