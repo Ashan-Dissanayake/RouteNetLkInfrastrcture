@@ -41,8 +41,8 @@ resource "aws_vpc_security_group_egress_rule" "ecs_rds" {
   security_group_id            = aws_security_group.this["ecs"].id
   referenced_security_group_id = aws_security_group.this["rds"].id
   ip_protocol                  = "tcp"
-  from_port                    = 5432
-  to_port                      = 5432
+  from_port                    = 3306
+  to_port                      = 3306
 }
 
 resource "aws_vpc_security_group_egress_rule" "ecs_endpoints" {
@@ -65,8 +65,8 @@ resource "aws_vpc_security_group_ingress_rule" "rds" {
   security_group_id            = aws_security_group.this["rds"].id
   referenced_security_group_id = aws_security_group.this["ecs"].id
   ip_protocol                  = "tcp"
-  from_port                    = 5432
-  to_port                      = 5432
+  from_port                    = 3306
+  to_port                      = 3306
 }
 
 locals {
@@ -83,11 +83,11 @@ locals {
     app = {
       subnets = var.app_subnet_ids
       in      = [[80, 80, local.vpc], [443, 443, local.vpc], [8080, 8080, local.vpc], [1024, 65535, local.any]]
-      out     = [[443, 443, local.any], [5432, 5432, local.vpc], [8080, 8080, local.vpc], [1024, 65535, local.vpc]]
+      out     = [[443, 443, local.any], [3306, 3306, local.vpc], [8080, 8080, local.vpc], [1024, 65535, local.vpc]]
     }
     db = {
       subnets = var.db_subnet_ids
-      in      = [[5432, 5432, local.vpc]]
+      in      = [[3306, 3306, local.vpc]]
       out     = [[1024, 65535, local.vpc]]
     }
   }
