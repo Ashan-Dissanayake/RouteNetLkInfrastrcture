@@ -77,13 +77,13 @@ locals {
   nacls = {
     public = {
       subnets = var.public_subnet_ids
-      in      = [[80, 80, local.vpc], [443, 443, local.vpc], [1024, 65535, local.any]]
-      out     = [[80, 80, local.any], [443, 443, local.any], [1024, 65535, local.vpc]]
+      in      = [[80, 80, local.vpc], [443, 443, local.vpc], [587, 587, local.vpc], [1024, 65535, local.any]]
+      out     = [[587, 587, local.any], [80, 80, local.any], [443, 443, local.any], [1024, 65535, local.vpc]]
     }
     app = {
       subnets = var.app_subnet_ids
       in      = [[80, 80, local.vpc], [443, 443, local.vpc], [8080, 8080, local.vpc], [1024, 65535, local.any]]
-      out     = [[443, 443, local.any], [3306, 3306, local.vpc], [8080, 8080, local.vpc], [1024, 65535, local.vpc]]
+      out     = [[587, 587, local.any], [443, 443, local.any], [3306, 3306, local.vpc], [8080, 8080, local.vpc], [1024, 65535, local.vpc]]
     }
     db = {
       subnets = var.db_subnet_ids
@@ -140,4 +140,12 @@ resource "aws_iam_role" "ecs" {
 resource "aws_iam_role_policy_attachment" "execution" {
   role       = aws_iam_role.ecs["execution"].name
   policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+}
+
+resource "aws_vpc_security_group_egress_rule" "ecs_smtp" {
+  security_group_id = aws_security_group.this["ecs"].id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "tcp"
+  from_port         = 587
+  to_port           = 587
 }

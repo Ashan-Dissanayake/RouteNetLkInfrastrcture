@@ -48,3 +48,12 @@ resource "aws_iam_role_policy" "db_secret" {
     }]
   })
 }
+
+# RDS rotates the password every 7 days by default; ECS reads it only at task start
+resource "aws_secretsmanager_secret_rotation" "db" {
+  secret_id          = aws_db_instance.this.master_user_secret[0].secret_arn
+  rotate_immediately = false
+  rotation_rules {
+    automatically_after_days = 365
+  }
+}
