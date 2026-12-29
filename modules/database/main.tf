@@ -30,8 +30,8 @@ resource "aws_db_instance" "this" {
 
   backup_retention_period         = 1
   copy_tags_to_snapshot           = true
-  deletion_protection             = true
-  skip_final_snapshot             = false
+  deletion_protection             = false
+  skip_final_snapshot             = true
   final_snapshot_identifier       = "${var.name}-db-final"
   enabled_cloudwatch_logs_exports = ["postgresql"]
 }
